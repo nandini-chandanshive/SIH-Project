@@ -43,8 +43,7 @@ public class CategoryServiceImpl implements CategoryService{
 
     @Override
     public List<Category> getAllCategories() {
-        List<Category> categories = categoryRepository.findAll();
-        return categories;
+        return categoryRepository.findAll();
     }
 
     @Override
@@ -55,8 +54,7 @@ public class CategoryServiceImpl implements CategoryService{
     }
     @Override
     public Category getCategoryById(Long categoryId) {
-       Category existingCategory = categoryRepository.findById(categoryId)
-                .orElseThrow(() -> new ResourceNotFoundException("Category", "categoryId", categoryId));
-        return existingCategory;
+        return categoryRepository.findById(categoryId)
+                 .orElseThrow(() -> new ResourceNotFoundException("Category", "categoryId", categoryId));
     }
 }
