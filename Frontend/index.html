@@ -1,0 +1,2426 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Incredible India | Government Tourism Portal</title>
+
+<meta name="description"
+      content="Official India tourism and travel portal for destinations, travel planning, bookings, events and tourist assistance.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap"
+      rel="stylesheet">
+
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+<!-- =========================================================
+     APP LOADER
+========================================================= -->
+
+<button type="button" class="page-back-btn" onclick="goBack()" aria-label="Go back">
+    <i class="fa-solid fa-arrow-left"></i> Back
+</button>
+
+<div id="appLoader" class="app-loader">
+    <div class="loader-logo">🇮🇳</div>
+    <div class="loader-spinner"></div>
+    <p>Loading Incredible India...</p>
+</div>
+
+<!-- =========================================================
+     TOAST
+========================================================= -->
+
+<div id="toastContainer" class="toast-container"></div>
+
+<!-- =========================================================
+     HEADER
+========================================================= -->
+
+<header class="site-header">
+
+<div class="top-government-bar">
+    <div class="container government-inner">
+
+        <div>
+            <span>Government of India</span>
+            <span class="divider">|</span>
+            <span>Ministry of Tourism</span>
+        </div>
+
+        <div class="top-links">
+            <button onclick="showToast('Accessibility options opened')">
+                <i class="fa-solid fa-universal-access"></i>
+                Accessibility
+            </button>
+
+            <button onclick="toggleLanguageMenu()">
+                <i class="fa-solid fa-language"></i>
+                English
+            </button>
+        </div>
+
+    </div>
+</div>
+
+
+<div class="main-navbar">
+
+    <div class="container nav-inner">
+
+        <button class="brand" onclick="navigate('home')">
+
+            <div class="brand-emblem">🇮🇳</div>
+
+            <div>
+                <strong>Incredible India</strong>
+                <small>Government Tourism Portal</small>
+            </div>
+
+        </button>
+
+
+        <nav class="desktop-nav">
+
+            <button onclick="navigate('home')">Home</button>
+
+            <button onclick="navigate('explore')">
+                Explore India
+            </button>
+
+            <button onclick="navigate('planner')">
+                Plan Your Trip
+            </button>
+
+            <button onclick="navigate('bookings')">
+                Bookings
+            </button>
+
+            <button onclick="navigate('events')">
+                Events
+            </button>
+
+            <button onclick="navigate('assistance')">
+                Assistance
+            </button>
+
+            <button class="foreign-nav"
+                    onclick="navigate('foreign')">
+                <i class="fa-solid fa-globe"></i>
+                Foreign Tourists
+            </button>
+
+        </nav>
+
+
+        <div class="nav-actions">
+
+            <button class="icon-btn"
+                    title="Search"
+                    onclick="openSearch()">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+
+            <button class="icon-btn notification-btn"
+                    title="Notifications"
+                    onclick="showToast('You have no new notifications')">
+                <i class="fa-regular fa-bell"></i>
+                <span class="notification-dot"></span>
+            </button>
+
+            <button class="profile-btn"
+                    onclick="openAuth()">
+
+                <i class="fa-regular fa-user"></i>
+                <span id="navUserName">Login</span>
+
+            </button>
+
+            <button class="mobile-menu-btn"
+                    onclick="toggleMobileMenu()">
+
+                <i class="fa-solid fa-bars"></i>
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- MOBILE NAV -->
+
+    <div id="mobileMenu" class="mobile-menu">
+
+        <button onclick="navigate('home'); toggleMobileMenu()">
+            <i class="fa-solid fa-house"></i> Home
+        </button>
+
+        <button onclick="navigate('explore'); toggleMobileMenu()">
+            <i class="fa-solid fa-compass"></i> Explore India
+        </button>
+
+        <button onclick="navigate('planner'); toggleMobileMenu()">
+            <i class="fa-solid fa-route"></i> Plan Your Trip
+        </button>
+
+        <button onclick="navigate('bookings'); toggleMobileMenu()">
+            <i class="fa-solid fa-ticket"></i> Bookings
+        </button>
+
+        <button onclick="navigate('events'); toggleMobileMenu()">
+            <i class="fa-solid fa-calendar-days"></i> Events
+        </button>
+
+        <button onclick="navigate('assistance'); toggleMobileMenu()">
+            <i class="fa-solid fa-headset"></i> Tourist Assistance
+        </button>
+
+        <button onclick="navigate('foreign'); toggleMobileMenu()">
+            <i class="fa-solid fa-globe"></i> Foreign Tourists
+        </button>
+
+    </div>
+
+</div>
+
+</header>
+
+<!-- =========================================================
+     MAIN APPLICATION
+========================================================= -->
+
+<main id="app">
+
+<!-- =========================================================
+     HOME PAGE
+========================================================= -->
+
+<section id="homePage" class="page active-page">
+
+<div class="hero-section">
+
+    <div class="hero-slide hero-slide-1"></div>
+    <div class="hero-slide hero-slide-2"></div>
+    <div class="hero-slide hero-slide-3"></div>
+
+    <div class="hero-overlay"></div>
+
+
+    <div class="container hero-content">
+
+        <div class="hero-badge">
+            <i class="fa-solid fa-landmark"></i>
+            Official Tourism Portal of India
+        </div>
+
+        <h1>
+            Discover the
+            <span>Spirit of India</span>
+        </h1>
+
+        <p>
+            Explore ancient heritage, breathtaking landscapes,
+            vibrant cultures and unforgettable experiences.
+        </p>
+
+
+        <!-- HERO SEARCH -->
+
+        <div class="hero-search-card">
+
+            <div class="search-tabs">
+
+                <button class="active"
+                        onclick="setHeroSearchType(this, 'destinations')">
+                    <i class="fa-solid fa-location-dot"></i>
+                    Destinations
+                </button>
+
+                <button onclick="setHeroSearchType(this, 'hotels')">
+                    <i class="fa-solid fa-hotel"></i>
+                    Hotels
+                </button>
+
+                <button onclick="setHeroSearchType(this, 'activities')">
+                    <i class="fa-solid fa-person-hiking"></i>
+                    Activities
+                </button>
+
+                <button onclick="setHeroSearchType(this, 'events')">
+                    <i class="fa-solid fa-calendar"></i>
+                    Events
+                </button>
+
+            </div>
+
+
+            <div class="hero-search-input">
+
+                <i class="fa-solid fa-location-dot"></i>
+
+                <input
+                    id="heroSearchInput"
+                    type="text"
+                    placeholder="Where do you want to go?">
+
+                <button onclick="performHeroSearch()">
+                    Search
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="hero-dots">
+
+        <button class="active" onclick="setHeroSlide(0)"></button>
+        <button onclick="setHeroSlide(1)"></button>
+        <button onclick="setHeroSlide(2)"></button>
+
+    </div>
+
+</div>
+
+
+<!-- QUICK BOOKING -->
+
+<section class="quick-booking-section">
+
+    <div class="container">
+
+        <div class="section-heading centered">
+
+            <span class="eyebrow">TRAVEL WITH EASE</span>
+
+            <h2>Everything You Need for Your Journey</h2>
+
+            <p>
+                Search, plan and book your complete Indian holiday
+                from one place.
+            </p>
+
+        </div>
+
+
+        <div class="booking-grid">
+
+            <button class="booking-card"
+                    onclick="openBookingType('flights')">
+
+                <div class="booking-icon flight-icon">
+                    <i class="fa-solid fa-plane"></i>
+                </div>
+
+                <div>
+                    <h3>Flights</h3>
+                    <p>Search domestic & international flights</p>
+                </div>
+
+                <i class="fa-solid fa-arrow-right card-arrow"></i>
+
+            </button>
+
+
+            <button class="booking-card"
+                    onclick="openBookingType('trains')">
+
+                <div class="booking-icon train-icon">
+                    <i class="fa-solid fa-train"></i>
+                </div>
+
+                <div>
+                    <h3>Trains</h3>
+                    <p>Discover rail journeys across India</p>
+                </div>
+
+                <i class="fa-solid fa-arrow-right card-arrow"></i>
+
+            </button>
+
+
+            <button class="booking-card"
+                    onclick="openBookingType('buses')">
+
+                <div class="booking-icon bus-icon">
+                    <i class="fa-solid fa-bus"></i>
+                </div>
+
+                <div>
+                    <h3>Buses</h3>
+                    <p>Travel comfortably by road</p>
+                </div>
+
+                <i class="fa-solid fa-arrow-right card-arrow"></i>
+
+            </button>
+
+
+            <button class="booking-card"
+                    onclick="openBookingType('hotels')">
+
+                <div class="booking-icon hotel-icon">
+                    <i class="fa-solid fa-hotel"></i>
+                </div>
+
+                <div>
+                    <h3>Hotels</h3>
+                    <p>Find your perfect stay</p>
+                </div>
+
+                <i class="fa-solid fa-arrow-right card-arrow"></i>
+
+            </button>
+
+
+            <button class="booking-card"
+                    onclick="openBookingType('activities')">
+
+                <div class="booking-icon activity-icon">
+                    <i class="fa-solid fa-person-hiking"></i>
+                </div>
+
+                <div>
+                    <h3>Activities</h3>
+                    <p>Book unique Indian experiences</p>
+                </div>
+
+                <i class="fa-solid fa-arrow-right card-arrow"></i>
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- DESTINATIONS -->
+
+<section class="section destination-section">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <div>
+                <span class="eyebrow">EXPLORE INDIA</span>
+                <h2>Places That Tell a Story</h2>
+            </div>
+
+            <button class="text-btn"
+                    onclick="navigate('explore')">
+                View all destinations
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+        </div>
+
+
+        <div id="homeDestinationGrid"
+             class="destination-grid">
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- TOURISM CATEGORIES -->
+
+<section class="section category-section">
+
+    <div class="container">
+
+        <div class="section-heading centered">
+
+            <span class="eyebrow">FIND YOUR EXPERIENCE</span>
+
+            <h2>Explore India Your Way</h2>
+
+        </div>
+
+
+        <div class="category-grid">
+
+            <button onclick="filterDestinations('Heritage')"
+                    class="category-card heritage-category">
+
+                <i class="fa-solid fa-landmark"></i>
+                <span>Heritage & History</span>
+
+            </button>
+
+
+            <button onclick="filterDestinations('Nature')"
+                    class="category-card nature-category">
+
+                <i class="fa-solid fa-tree"></i>
+                <span>Nature & Wildlife</span>
+
+            </button>
+
+
+            <button onclick="filterDestinations('Adventure')"
+                    class="category-card adventure-category">
+
+                <i class="fa-solid fa-mountain"></i>
+                <span>Adventure</span>
+
+            </button>
+
+
+            <button onclick="filterDestinations('Beach')"
+                    class="category-card beach-category">
+
+                <i class="fa-solid fa-umbrella-beach"></i>
+                <span>Beaches</span>
+
+            </button>
+
+
+            <button onclick="filterDestinations('Spiritual')"
+                    class="category-card spiritual-category">
+
+                <i class="fa-solid fa-om"></i>
+                <span>Spiritual</span>
+
+            </button>
+
+
+            <button onclick="filterDestinations('Food')"
+                    class="category-card food-category">
+
+                <i class="fa-solid fa-utensils"></i>
+                <span>Food & Culture</span>
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PERSONALIZED PLANNER CTA -->
+
+<section class="planner-banner">
+
+    <div class="container planner-banner-inner">
+
+        <div>
+
+            <span class="eyebrow light-eyebrow">
+                YOUR JOURNEY, YOUR WAY
+            </span>
+
+            <h2>Build Your Perfect India Trip</h2>
+
+            <p>
+                Tell us your interests, budget and travel dates.
+                We'll help you create a personalized itinerary.
+            </p>
+
+            <button class="primary-btn"
+                    onclick="navigate('planner')">
+                Start Planning
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+        </div>
+
+
+        <div class="planner-visual">
+
+            <div class="floating-location location-one">
+                <i class="fa-solid fa-location-dot"></i>
+                Rajasthan
+            </div>
+
+            <div class="floating-location location-two">
+                <i class="fa-solid fa-location-dot"></i>
+                Kerala
+            </div>
+
+            <div class="floating-location location-three">
+                <i class="fa-solid fa-location-dot"></i>
+                Goa
+            </div>
+
+            <div class="india-map-placeholder">
+                🇮🇳
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- EVENTS -->
+
+<section class="section">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <div>
+                <span class="eyebrow">EXPERIENCE INDIA</span>
+                <h2>Upcoming Government Events</h2>
+            </div>
+
+            <button class="text-btn"
+                    onclick="navigate('events')">
+                View calendar
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+        </div>
+
+
+        <div id="homeEventsGrid"
+             class="events-grid">
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ASSISTANCE -->
+
+<section class="assistance-strip">
+
+    <div class="container assistance-strip-inner">
+
+        <div class="assistance-icon">
+            <i class="fa-solid fa-headset"></i>
+        </div>
+
+        <div>
+            <span class="eyebrow">TRAVEL WITH CONFIDENCE</span>
+            <h2>Need Tourist Assistance?</h2>
+            <p>
+                Find emergency numbers, tourist helplines,
+                hospitals, police stations and other essential services.
+            </p>
+        </div>
+
+        <button class="outline-btn"
+                onclick="navigate('assistance')">
+            Get Help
+            <i class="fa-solid fa-arrow-right"></i>
+        </button>
+
+    </div>
+
+</section>
+
+</section>
+
+<!-- =========================================================
+     EXPLORE PAGE
+========================================================= -->
+
+<section id="explorePage" class="page">
+
+```
+<div class="page-hero compact-page-hero">
+
+    <div class="container">
+
+        <span class="eyebrow light-eyebrow">DISCOVER INDIA</span>
+
+        <h1>Explore Incredible India</h1>
+
+        <p>
+            Discover destinations, cultures, heritage,
+            nature and experiences across every state and UT.
+        </p>
+
+    </div>
+
+</div>
+
+
+<div class="container page-content">
+
+    <div class="explore-toolbar">
+
+        <div class="search-box">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input
+                id="destinationSearch"
+                type="text"
+                placeholder="Search destinations..."
+                oninput="renderDestinations()">
+
+        </div>
+
+
+        <select id="stateFilter"
+                onchange="renderDestinations()">
+
+            <option value="all">All States & UTs</option>
+            <option>Maharashtra</option>
+            <option>Rajasthan</option>
+            <option>Kerala</option>
+            <option>Goa</option>
+            <option>Delhi</option>
+            <option>Uttar Pradesh</option>
+            <option>Karnataka</option>
+            <option>Tamil Nadu</option>
+            <option>Himachal Pradesh</option>
+            <option>Assam</option>
+
+        </select>
+
+
+        <select id="categoryFilter"
+                onchange="renderDestinations()">
+
+            <option value="all">All Experiences</option>
+            <option>Heritage</option>
+            <option>Nature</option>
+            <option>Adventure</option>
+            <option>Beach</option>
+            <option>Spiritual</option>
+            <option>Food</option>
+
+        </select>
+
+    </div>
+
+
+    <div id="destinationGrid"
+         class="destination-grid large-grid">
+    </div>
+
+</div>
+```
+
+</section>
+
+<!-- =========================================================
+     DESTINATION DETAILS
+========================================================= -->
+
+<section id="destinationDetailsPage" class="page">
+
+<div id="destinationDetails"></div>
+
+</section>
+
+<!-- =========================================================
+     TRAVEL PLANNER
+========================================================= -->
+
+<section id="plannerPage" class="page">
+
+```
+<div class="page-hero compact-page-hero planner-page-hero">
+
+    <div class="container">
+
+        <span class="eyebrow light-eyebrow">
+            PERSONALIZED TRAVEL
+        </span>
+
+        <h1>Plan Your Perfect India Trip</h1>
+
+        <p>
+            Create a personalized itinerary based on your
+            interests, time, budget and travel style.
+        </p>
+
+    </div>
+
+</div>
+
+
+<div class="container page-content">
+
+    <div class="planner-layout">
+
+        <div class="planner-form-card">
+
+            <div class="planner-progress">
+
+                <div class="progress-step active">
+                    <span>1</span>
+                    Destination
+                </div>
+
+                <div class="progress-line"></div>
+
+                <div class="progress-step">
+                    <span>2</span>
+                    Preferences
+                </div>
+
+                <div class="progress-line"></div>
+
+                <div class="progress-step">
+                    <span>3</span>
+                    Itinerary
+                </div>
+
+            </div>
+
+
+            <form id="plannerForm"
+                  onsubmit="generatePlan(event)">
+
+                <div class="planner-step active"
+                     id="plannerStep1">
+
+                    <h2>Where would you like to go?</h2>
+
+                    <p class="muted">
+                        Select a destination or explore a region.
+                    </p>
+
+
+                    <label>Destination</label>
+
+                    <select id="plannerDestination"
+                            required>
+
+                        <option value="">
+                            Select destination
+                        </option>
+
+                        <option>Rajasthan</option>
+                        <option>Jaipur</option>
+                        <option>Udaipur</option>
+                        <option>Kerala</option>
+                        <option>Goa</option>
+                        <option>Delhi & Agra</option>
+                        <option>Delhi</option>
+                        <option>Taj Mahal</option>
+                        <option>Varanasi</option>
+                        <option>Maharashtra</option>
+                        <option>Mumbai</option>
+                        <option>Karnataka</option>
+                        <option>Hampi</option>
+                        <option>Himachal Pradesh</option>
+                        <option>Manali</option>
+                        <option>Uttarakhand</option>
+                        <option>Rishikesh</option>
+                        <option>Tamil Nadu</option>
+                        <option>Ooty</option>
+                        <option>Assam</option>
+                        <option>Kaziranga</option>
+                        <option>North East India</option>
+
+                    </select>
+
+
+                    <div class="two-column">
+
+                        <div>
+
+                            <label>Start Date</label>
+
+                            <input id="plannerStartDate"
+                                   type="date"
+                                   required>
+
+                        </div>
+
+                        <div>
+
+                            <label>End Date</label>
+
+                            <input id="plannerEndDate"
+                                   type="date"
+                                   required>
+
+                        </div>
+
+                    </div>
+
+
+                    <label>Travellers</label>
+
+                    <div class="traveller-counter">
+
+                        <button type="button"
+                                onclick="changeTraveller(-1)">
+                            −
+                        </button>
+
+                        <strong id="travellerCount">2</strong>
+
+                        <span>Travellers</span>
+
+                        <button type="button"
+                                onclick="changeTraveller(1)">
+                            +
+                        </button>
+
+                    </div>
+
+
+                    <button type="button"
+                            class="primary-btn full-btn"
+                            onclick="plannerNextStep()">
+
+                        Continue
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </button>
+
+                </div>
+
+
+                <div class="planner-step"
+                     id="plannerStep2">
+
+                    <h2>What kind of trip do you want?</h2>
+
+                    <p class="muted">
+                        Select everything that interests you.
+                    </p>
+
+
+                    <label>Travel Interests</label>
+
+                    <div class="interest-grid">
+
+                        <label class="interest-option">
+
+                            <input type="checkbox"
+                                   name="interest"
+                                   value="Heritage">
+
+                            <span>
+                                <i class="fa-solid fa-landmark"></i>
+                                Heritage
+                            </span>
+
+                        </label>
+
+
+                        <label class="interest-option">
+
+                            <input type="checkbox"
+                                   name="interest"
+                                   value="Nature">
+
+                            <span>
+                                <i class="fa-solid fa-tree"></i>
+                                Nature
+                            </span>
+
+                        </label>
+
+
+                        <label class="interest-option">
+
+                            <input type="checkbox"
+                                   name="interest"
+                                   value="Adventure">
+
+                            <span>
+                                <i class="fa-solid fa-mountain"></i>
+                                Adventure
+                            </span>
+
+                        </label>
+
+
+                        <label class="interest-option">
+
+                            <input type="checkbox"
+                                   name="interest"
+                                   value="Food">
+
+                            <span>
+                                <i class="fa-solid fa-utensils"></i>
+                                Food
+                            </span>
+
+                        </label>
+
+
+                        <label class="interest-option">
+
+                            <input type="checkbox"
+                                   name="interest"
+                                   value="Spiritual">
+
+                            <span>
+                                <i class="fa-solid fa-om"></i>
+                                Spiritual
+                            </span>
+
+                        </label>
+
+
+                        <label class="interest-option">
+
+                            <input type="checkbox"
+                                   name="interest"
+                                   value="Beach">
+
+                            <span>
+                                <i class="fa-solid fa-umbrella-beach"></i>
+                                Beaches
+                            </span>
+
+                        </label>
+
+                    </div>
+
+
+                    <label>Budget per person</label>
+
+                    <div class="budget-options">
+
+                        <label>
+                            <input type="radio"
+                                   name="budget"
+                                   value="budget"
+                                   checked>
+                            <span>
+                                <strong>₹15K – ₹30K</strong>
+                                Budget
+                            </span>
+                        </label>
+
+                        <label>
+                            <input type="radio"
+                                   name="budget"
+                                   value="comfort">
+                            <span>
+                                <strong>₹30K – ₹60K</strong>
+                                Comfort
+                            </span>
+                        </label>
+
+                        <label>
+                            <input type="radio"
+                                   name="budget"
+                                   value="premium">
+                            <span>
+                                <strong>₹60K+</strong>
+                                Premium
+                            </span>
+                        </label>
+
+                    </div>
+
+
+                    <label>Travel Style</label>
+
+                    <select id="travelStyle">
+
+                        <option>Relaxed</option>
+                        <option>Balanced</option>
+                        <option>Fast-paced</option>
+                        <option>Family-friendly</option>
+                        <option>Luxury</option>
+
+                    </select>
+
+
+                    <div class="planner-buttons">
+
+                        <button type="button"
+                                class="secondary-btn"
+                                onclick="plannerPreviousStep()">
+
+                            <i class="fa-solid fa-arrow-left"></i>
+                            Back
+
+                        </button>
+
+
+                        <button type="submit"
+                                class="primary-btn">
+
+                            Create My Itinerary
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+
+
+        <aside class="planner-side-card">
+
+            <div class="planner-side-icon">
+                <i class="fa-solid fa-route"></i>
+            </div>
+
+            <h3>Your trip, intelligently planned.</h3>
+
+            <p>
+                Your preferences can be used to create a
+                day-by-day travel plan with destinations,
+                activities and estimated costs.
+            </p>
+
+            <ul>
+
+                <li>
+                    <i class="fa-solid fa-check"></i>
+                    Personalized destinations
+                </li>
+
+                <li>
+                    <i class="fa-solid fa-check"></i>
+                    Day-wise itinerary
+                </li>
+
+                <li>
+                    <i class="fa-solid fa-check"></i>
+                    Estimated travel budget
+                </li>
+
+                <li>
+                    <i class="fa-solid fa-check"></i>
+                    Hotels & activities
+                </li>
+
+            </ul>
+
+        </aside>
+
+    </div>
+
+
+    <!-- GENERATED PLAN -->
+
+    <div id="generatedPlan"
+         class="generated-plan">
+
+    </div>
+
+</div>
+
+</section>
+
+<!-- =========================================================
+     BOOKINGS HUB
+========================================================= -->
+
+<section id="bookingsPage" class="page">
+
+<div class="page-hero compact-page-hero booking-page-hero">
+
+    <div class="container">
+
+        <span class="eyebrow light-eyebrow">
+            TRAVEL BOOKING
+        </span>
+
+        <h1>Book Your Journey</h1>
+
+        <p>
+            Search flights, trains, buses, hotels and
+            experiences from one convenient portal.
+        </p>
+
+    </div>
+
+</div>
+
+
+<div class="container page-content">
+
+    <div class="booking-tabs-large">
+
+        <button class="active"
+                onclick="switchBookingTab(this,'flights')">
+            <i class="fa-solid fa-plane"></i>
+            Flights
+        </button>
+
+        <button onclick="switchBookingTab(this,'trains')">
+            <i class="fa-solid fa-train"></i>
+            Trains
+        </button>
+
+        <button onclick="switchBookingTab(this,'buses')">
+            <i class="fa-solid fa-bus"></i>
+            Buses
+        </button>
+
+        <button onclick="switchBookingTab(this,'hotels')">
+            <i class="fa-solid fa-hotel"></i>
+            Hotels
+        </button>
+
+        <button onclick="switchBookingTab(this,'activities')">
+            <i class="fa-solid fa-person-hiking"></i>
+            Activities
+        </button>
+
+    </div>
+
+
+    <div id="bookingSearchArea"></div>
+
+    <div id="bookingResults"></div>
+
+</div>
+
+</section>
+
+<!-- =========================================================
+     EVENTS
+========================================================= -->
+
+<section id="eventsPage" class="page">
+
+```
+<div class="page-hero compact-page-hero events-page-hero">
+
+    <div class="container">
+
+        <span class="eyebrow light-eyebrow">
+            GOVERNMENT & CULTURAL EVENTS
+        </span>
+
+        <h1>Experience India's Events</h1>
+
+        <p>
+            Discover festivals, cultural celebrations,
+            tourism programs and official events.
+        </p>
+
+    </div>
+
+</div>
+
+
+<div class="container page-content">
+
+    <div class="event-toolbar">
+
+        <div class="search-box">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input
+                id="eventSearch"
+                type="text"
+                placeholder="Search events..."
+                oninput="renderEventsPage()">
+
+        </div>
+
+
+        <select id="eventStateFilter"
+                onchange="renderEventsPage()">
+
+            <option value="all">All Locations</option>
+            <option>Delhi</option>
+            <option>Rajasthan</option>
+            <option>Kerala</option>
+            <option>Goa</option>
+            <option>Uttar Pradesh</option>
+
+        </select>
+
+    </div>
+
+
+    <div id="eventsPageGrid"
+         class="events-grid large-grid">
+    </div>
+
+</div>
+```
+
+</section>
+
+<!-- =========================================================
+     TOURIST ASSISTANCE
+========================================================= -->
+
+<section id="assistancePage" class="page">
+
+```
+<div class="page-hero compact-page-hero assistance-page-hero">
+
+    <div class="container">
+
+        <span class="eyebrow light-eyebrow">
+            TRAVEL WITH CONFIDENCE
+        </span>
+
+        <h1>Tourist Assistance</h1>
+
+        <p>
+            Important information and support services
+            for visitors travelling across India.
+        </p>
+
+    </div>
+
+</div>
+
+
+<div class="container page-content">
+
+    <div class="emergency-banner">
+
+        <div class="emergency-icon">
+            <i class="fa-solid fa-phone-volume"></i>
+        </div>
+
+        <div>
+
+            <span>EMERGENCY</span>
+
+            <h2>National Emergency Number: 112</h2>
+
+            <p>
+                For immediate emergency assistance,
+                contact the appropriate national services.
+            </p>
+
+        </div>
+
+        <button class="emergency-btn"
+                onclick="showToast('Emergency calling interface opened')">
+
+            <i class="fa-solid fa-phone"></i>
+            Call 112
+
+        </button>
+
+    </div>
+
+
+    <div class="assistance-grid">
+
+        <button class="assistance-card"
+                onclick="showAssistanceModal('Tourist Helpline')">
+
+            <div>
+                <i class="fa-solid fa-headset"></i>
+            </div>
+
+            <h3>Tourist Helpline</h3>
+
+            <p>
+                Get tourism-related information and assistance.
+            </p>
+
+            <span>Get help →</span>
+
+        </button>
+
+
+        <button class="assistance-card"
+                onclick="showAssistanceModal('Police Assistance')">
+
+            <div>
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+
+            <h3>Police Assistance</h3>
+
+            <p>
+                Find police services and safety information.
+            </p>
+
+            <span>View information →</span>
+
+        </button>
+
+
+        <button class="assistance-card"
+                onclick="showAssistanceModal('Medical Assistance')">
+
+            <div>
+                <i class="fa-solid fa-hospital"></i>
+            </div>
+
+            <h3>Medical Assistance</h3>
+
+            <p>
+                Find hospitals and medical support near you.
+            </p>
+
+            <span>Find medical help →</span>
+
+        </button>
+
+
+        <button class="assistance-card"
+                onclick="showAssistanceModal('Lost & Found')">
+
+            <div>
+                <i class="fa-solid fa-box-open"></i>
+            </div>
+
+            <h3>Lost & Found</h3>
+
+            <p>
+                Report or search for lost belongings.
+            </p>
+
+            <span>Open service →</span>
+
+        </button>
+
+
+        <button class="assistance-card"
+                onclick="showAssistanceModal('Grievance')">
+
+            <div>
+                <i class="fa-solid fa-file-circle-exclamation"></i>
+            </div>
+
+            <h3>Complaint & Grievance</h3>
+
+            <p>
+                Submit a tourism-related complaint or grievance.
+            </p>
+
+            <span>Submit grievance →</span>
+
+        </button>
+
+
+        <button class="assistance-card"
+                onclick="showAssistanceModal('Safety Guidelines')">
+
+            <div>
+                <i class="fa-solid fa-circle-info"></i>
+            </div>
+
+            <h3>Safety Guidelines</h3>
+
+            <p>
+                Important tips for a safe and responsible journey.
+            </p>
+
+            <span>Read guidelines →</span>
+
+        </button>
+
+    </div>
+
+
+    <div class="assistance-info-grid">
+
+        <div class="info-panel">
+
+            <h3>
+                <i class="fa-solid fa-location-dot"></i>
+                Useful Services
+            </h3>
+
+            <div class="service-list">
+
+                <button onclick="showToast('Nearest police station search opened')">
+                    <span>Police Stations</span>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+
+                <button onclick="showToast('Nearest hospital search opened')">
+                    <span>Hospitals</span>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+
+                <button onclick="showToast('Tourist information center search opened')">
+                    <span>Tourist Information Centres</span>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+
+                <button onclick="showToast('Airport information opened')">
+                    <span>Airports</span>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="info-panel">
+
+            <h3>
+                <i class="fa-solid fa-shield-heart"></i>
+                Travel Safety
+            </h3>
+
+            <ul class="safety-list">
+
+                <li>
+                    <i class="fa-solid fa-check"></i>
+                    Keep important documents secure.
+                </li>
+
+                <li>
+                    <i class="fa-solid fa-check"></i>
+                    Use official transport and booking services.
+                </li>
+
+                <li>
+                    <i class="fa-solid fa-check"></i>
+                    Follow local rules and regulations.
+                </li>
+
+                <li>
+                    <i class="fa-solid fa-check"></i>
+                    Save emergency contacts before travelling.
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+<!-- =========================================================
+     FOREIGN TOURIST PORTAL
+========================================================= -->
+
+<section id="foreignPage" class="page">
+
+<div class="foreign-hero">
+
+    <div class="container foreign-hero-content">
+
+        <span class="eyebrow light-eyebrow">
+            WELCOME TO INDIA
+        </span>
+
+        <h1>Your Gateway to Incredible India</h1>
+
+        <p>
+            Essential information for international visitors,
+            from visa guidance to travel planning and assistance.
+        </p>
+
+        <div class="foreign-hero-buttons">
+
+            <button class="primary-btn"
+                    onclick="scrollToSection('foreignServices')">
+
+                Start Your India Journey
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </button>
+
+            <button class="glass-btn"
+                    onclick="showToast('Visa information opened')">
+
+                <i class="fa-solid fa-passport"></i>
+                Visa Information
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<div id="foreignServices"
+     class="container page-content">
+
+    <div class="section-heading centered">
+
+        <span class="eyebrow">INTERNATIONAL VISITORS</span>
+
+        <h2>Everything You Need Before You Travel</h2>
+
+    </div>
+
+
+    <div class="foreign-service-grid">
+
+        <button onclick="showForeignInfo('Visa & Entry')"
+                class="foreign-service-card">
+
+            <i class="fa-solid fa-passport"></i>
+
+            <h3>Visa & Entry</h3>
+
+            <p>
+                Understand visa categories, entry requirements
+                and important travel documents.
+            </p>
+
+            <span>Learn more →</span>
+
+        </button>
+
+
+        <button onclick="showForeignInfo('Travel Guidelines')"
+                class="foreign-service-card">
+
+            <i class="fa-solid fa-plane-arrival"></i>
+
+            <h3>Travel Guidelines</h3>
+
+            <p>
+                Important information for arriving and travelling
+                within India.
+            </p>
+
+            <span>Learn more →</span>
+
+        </button>
+
+
+        <button onclick="showForeignInfo('Currency')"
+                class="foreign-service-card">
+
+            <i class="fa-solid fa-indian-rupee-sign"></i>
+
+            <h3>Currency & Payments</h3>
+
+            <p>
+                Learn about Indian currency and common payment
+                methods.
+            </p>
+
+            <span>Learn more →</span>
+
+        </button>
+
+
+        <button onclick="showForeignInfo('Embassies')"
+                class="foreign-service-card">
+
+            <i class="fa-solid fa-building-columns"></i>
+
+            <h3>Embassies & Consulates</h3>
+
+            <p>
+                Find relevant embassy and consular information.
+            </p>
+
+            <span>Find information →</span>
+
+        </button>
+
+
+        <button onclick="navigate('explore')"
+                class="foreign-service-card">
+
+            <i class="fa-solid fa-map-location-dot"></i>
+
+            <h3>Explore Destinations</h3>
+
+            <p>
+                Discover India's most popular destinations
+                and experiences.
+            </p>
+
+            <span>Explore India →</span>
+
+        </button>
+
+
+        <button onclick="navigate('assistance')"
+                class="foreign-service-card">
+
+            <i class="fa-solid fa-life-ring"></i>
+
+            <h3>Tourist Assistance</h3>
+
+            <p>
+                Access emergency information and support
+                services.
+            </p>
+
+            <span>Get assistance →</span>
+
+        </button>
+
+    </div>
+
+
+    <div class="foreign-checklist">
+
+        <div>
+
+            <span class="eyebrow">BEFORE YOU FLY</span>
+
+            <h2>India Travel Checklist</h2>
+
+            <p>
+                A simple checklist to help international visitors
+                prepare for their journey.
+            </p>
+
+        </div>
+
+        <div class="checklist-items">
+
+            <label>
+                <input type="checkbox">
+                Passport validity checked
+            </label>
+
+            <label>
+                <input type="checkbox">
+                Appropriate visa obtained
+            </label>
+
+            <label>
+                <input type="checkbox">
+                Travel insurance arranged
+            </label>
+
+            <label>
+                <input type="checkbox">
+                Accommodation booked
+            </label>
+
+            <label>
+                <input type="checkbox">
+                Emergency contacts saved
+            </label>
+
+            <label>
+                <input type="checkbox">
+                Important documents stored securely
+            </label>
+
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+<!-- =========================================================
+     DASHBOARD
+========================================================= -->
+
+<section id="dashboardPage" class="page">
+
+<div class="dashboard-header">
+
+    <div class="container">
+
+        <div class="dashboard-welcome">
+
+            <div class="avatar-large"
+                 id="dashboardAvatar">
+                U
+            </div>
+
+            <div>
+
+                <span class="eyebrow">
+                    MY INDIA JOURNEY
+                </span>
+
+                <h1>
+                    Welcome,
+                    <span id="dashboardUserName">
+                        Traveller
+                    </span>
+                </h1>
+
+                <p>
+                    Manage your trips, bookings and saved places.
+                </p>
+
+                <div class="dashboard-quick-actions">
+                    <button type="button" class="primary-btn dashboard-explore-btn" onclick="navigate('explore')">
+                        <i class="fa-solid fa-compass"></i>
+                        Explore India
+                    </button>
+
+                    <button type="button" class="secondary-btn dashboard-quick-btn" onclick="navigate('events')">
+                        <i class="fa-solid fa-calendar-days"></i>
+                        Events
+                    </button>
+
+                    <button type="button" class="secondary-btn dashboard-quick-btn" onclick="navigate('foreign')">
+                        <i class="fa-solid fa-passport"></i>
+                        Tourist Portals
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<div class="container page-content">
+
+    <div class="dashboard-layout">
+
+        <aside class="dashboard-sidebar">
+
+            <button class="active"
+                    onclick="switchDashboardTab(this,'overview')">
+                <i class="fa-solid fa-chart-pie"></i>
+                Overview
+            </button>
+
+            <button onclick="switchDashboardTab(this,'trips')">
+                <i class="fa-solid fa-route"></i>
+                My Trips
+            </button>
+
+            <button onclick="switchDashboardTab(this,'bookings')">
+                <i class="fa-solid fa-ticket"></i>
+                My Bookings
+            </button>
+
+            <button onclick="switchDashboardTab(this,'saved')">
+                <i class="fa-regular fa-heart"></i>
+                Saved Places
+            </button>
+
+            <button onclick="switchDashboardTab(this,'events')">
+                <i class="fa-solid fa-calendar-check"></i>
+                Event Registrations
+            </button>
+
+            <button onclick="switchDashboardTab(this,'profile')">
+                <i class="fa-regular fa-user"></i>
+                Profile
+            </button>
+
+            <button class="logout-sidebar"
+                    onclick="logout()">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Logout
+            </button>
+
+        </aside>
+
+
+        <div class="dashboard-main">
+
+            <div id="dashboardOverview"
+                 class="dashboard-tab active">
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <span>
+                            <i class="fa-solid fa-route"></i>
+                        </span>
+                        <strong id="tripCount">0</strong>
+                        <small>Planned Trips</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>
+                            <i class="fa-solid fa-ticket"></i>
+                        </span>
+                        <strong id="bookingCount">0</strong>
+                        <small>Bookings</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>
+                            <i class="fa-regular fa-heart"></i>
+                        </span>
+                        <strong id="savedCount">0</strong>
+                        <small>Saved Places</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>
+                            <i class="fa-solid fa-calendar-check"></i>
+                        </span>
+                        <strong id="eventCount">0</strong>
+                        <small>Events</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div id="dashboardTrips" class="dashboard-tab"></div>
+
+            <div id="dashboardBookings"
+                 class="dashboard-tab">
+
+                <div id="dashboardBookingList"
+                     class="dashboard-list">
+                </div>
+
+            </div>
+
+
+            <div id="dashboardSaved"
+                 class="dashboard-tab">
+
+                <div id="dashboardSavedList"
+                     class="saved-dashboard-grid">
+                </div>
+
+            </div>
+
+
+            <div id="dashboardEvents"
+                 class="dashboard-tab">
+            </div>
+
+
+            <div id="dashboardProfile"
+                 class="dashboard-tab">
+
+                <div class="profile-card">
+
+                    <div class="profile-card-header">
+
+                        <div class="avatar-large">
+                            <span id="profileInitial">U</span>
+                        </div>
+
+                        <div>
+
+                            <h2 id="profileName">
+                                Traveller
+                            </h2>
+
+                            <p>
+                                India Tourism Member
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="profile-details">
+
+                        <div>
+                            <span>Email</span>
+                            <strong id="profileEmail">
+                                traveller@example.com
+                            </strong>
+                        </div>
+
+                        <div>
+                            <span>Citizenship</span>
+                            <strong id="profileCitizenship">
+                                Indian
+                            </strong>
+                        </div>
+
+                        <div>
+                            <span>Preferred Interest</span>
+                            <strong>Heritage & Culture</strong>
+                        </div>
+
+                    </div>
+
+
+                    <button class="secondary-btn"
+                            onclick="showToast('Profile editor opened')">
+                        Edit Profile
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+</main>
+
+
+
+<!-- =========================================================
+     SEARCH MODAL
+========================================================= -->
+
+<div id="searchModal"
+     class="modal">
+
+<div class="modal-box search-modal-box">
+
+    <button class="modal-close"
+            onclick="closeModal('searchModal')">
+        ×
+    </button>
+
+    <span class="eyebrow">SEARCH INDIA</span>
+
+    <h2>What are you looking for?</h2>
+
+    <div class="large-search">
+
+        <i class="fa-solid fa-magnifying-glass"></i>
+
+        <input id="globalSearch"
+               type="text"
+               placeholder="Search destinations, hotels, activities..."
+               onkeyup="globalSearchHandler(event)">
+
+    </div>
+
+    <div id="searchSuggestions"
+         class="search-suggestions">
+
+        <p>Popular searches</p>
+
+        <button onclick="searchSuggestion('Taj Mahal')">
+            Taj Mahal
+        </button>
+
+        <button onclick="searchSuggestion('Kerala')">
+            Kerala
+        </button>
+
+        <button onclick="searchSuggestion('Goa')">
+            Goa
+        </button>
+
+        <button onclick="searchSuggestion('Rajasthan')">
+            Rajasthan
+        </button>
+
+    </div>
+
+</div>
+
+</div>
+
+<!-- =========================================================
+     AUTH MODAL
+========================================================= -->
+
+<div id="authModal"
+     class="modal">
+     
+<div class="modal-box auth-modal">
+
+    <button class="modal-close"
+            onclick="closeModal('authModal')">
+        ×
+    </button>
+
+
+    <div class="auth-header">
+
+        <div class="auth-logo">🇮🇳</div>
+
+        <span class="eyebrow">
+            INCREDIBLE INDIA
+        </span>
+
+        <h2 id="authTitle">
+            Welcome Back
+        </h2>
+
+        <p>
+            Sign in to manage your India travel journey.
+        </p>
+
+    </div>
+
+
+    <div class="auth-tabs">
+
+        <button id="loginTab"
+                class="active"
+                onclick="showLogin()">
+            Login
+        </button>
+
+        <button id="signupTab"
+                onclick="showSignup()">
+            Create Account
+        </button>
+
+    </div>
+
+
+    <!-- LOGIN -->
+
+    <form id="loginForm"
+          onsubmit="login(event)">
+
+        <label>Login with</label>
+
+        <select id="loginType"
+                onchange="changeLoginType()">
+
+            <option value="email">Email</option>
+            <option value="phone">Mobile Number</option>
+
+        </select>
+
+
+        <div id="loginEmailGroup">
+
+            <label>Email Address</label>
+
+            <input id="loginEmail"
+                   type="email"
+                   placeholder="you@example.com"
+                   required>
+
+        </div>
+
+
+        <div id="loginPhoneGroup"
+             style="display:none">
+
+            <label>Mobile Number</label>
+
+            <input id="loginPhone"
+                   type="tel"
+                   placeholder="+91 XXXXX XXXXX">
+
+        </div>
+
+
+        <label>Password</label>
+
+        <input id="loginPassword"
+               type="password"
+               placeholder="Enter password"
+               required>
+
+
+        <div class="form-row-between">
+
+            <label class="checkbox-label">
+
+                <input type="checkbox">
+
+                Remember me
+
+            </label>
+
+            <button type="button"
+                    class="link-btn"
+                    onclick="showToast('Password recovery flow opened')">
+
+                Forgot password?
+
+            </button>
+
+        </div>
+
+
+        <button class="primary-btn full-btn"
+                type="submit">
+
+            Login
+            <i class="fa-solid fa-arrow-right"></i>
+
+        </button>
+
+    </form>
+
+
+    <!-- SIGNUP -->
+
+    <form id="signupForm"
+          style="display:none"
+          onsubmit="signup(event)">
+
+        <label>Full Name</label>
+
+        <input id="signupName"
+               type="text"
+               placeholder="Enter your full name"
+               required>
+
+
+        <label>Email Address</label>
+
+        <input id="signupEmail"
+               type="email"
+               placeholder="you@example.com"
+               required>
+
+
+        <label>Mobile Number</label>
+
+        <input id="signupPhone"
+               type="tel"
+               placeholder="+91 XXXXX XXXXX"
+               required>
+
+
+        <label>Password</label>
+
+        <input id="signupPassword"
+               type="password"
+               placeholder="Create a password"
+               required>
+
+
+        <label>Confirm Password</label>
+
+        <input id="confirmPassword"
+               type="password"
+               placeholder="Confirm password"
+               required>
+
+
+        <label class="checkbox-label terms-check">
+
+            <input type="checkbox"
+                   required>
+
+            I agree to the Terms of Use and Privacy Policy.
+
+        </label>
+
+
+        <button class="primary-btn full-btn"
+                type="submit">
+
+            Continue
+            <i class="fa-solid fa-arrow-right"></i>
+
+        </button>
+
+    </form>
+
+</div>
+```
+
+</div>
+
+<!-- =========================================================
+     PROFILE DETAILS MODAL
+========================================================= -->
+
+<div id="detailsModal"
+     class="modal">
+
+```
+<div class="modal-box">
+
+    <button class="modal-close"
+            onclick="closeModal('detailsModal')">
+        ×
+    </button>
+
+
+    <span class="eyebrow">
+        PERSONALIZE YOUR EXPERIENCE
+    </span>
+
+    <h2>Tell Us About Yourself</h2>
+
+    <p class="muted">
+        This helps personalize recommendations.
+    </p>
+
+
+    <form onsubmit="createAccount(event)">
+
+        <label>Full Name</label>
+
+        <input id="name"
+               type="text"
+               placeholder="Your full name"
+               required>
+
+
+        <div class="two-column">
+
+            <div>
+
+                <label>Date of Birth</label>
+
+                <input id="dob"
+                       type="date"
+                       onchange="calculateAge()"
+                       required>
+
+            </div>
+
+            <div>
+
+                <label>Age</label>
+
+                <input id="age"
+                       type="text"
+                       placeholder="Auto calculated"
+                       readonly>
+
+            </div>
+
+        </div>
+
+
+        <label>Are you an Indian citizen?</label>
+
+        <select id="citizen"
+                onchange="citizenFields()"
+                required>
+
+            <option value="">Select</option>
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+
+        </select>
+
+
+        <div id="indian"
+             class="extra-fields">
+
+            <label>State</label>
+
+            <select id="indianState">
+
+                <option>Maharashtra</option>
+                <option>Gujarat</option>
+                <option>Goa</option>
+                <option>Rajasthan</option>
+                <option>Delhi</option>
+                <option>Karnataka</option>
+                <option>Kerala</option>
+                <option>Tamil Nadu</option>
+                <option>Uttar Pradesh</option>
+                <option>West Bengal</option>
+
+            </select>
+
+        </div>
+
+
+        <div id="foreign"
+             class="extra-fields">
+
+            <label>Country</label>
+
+            <input id="foreignCountry"
+                   type="text"
+                   placeholder="Your country">
+
+        </div>
+
+
+        <label>What type of places do you like?</label>
+
+        <select id="tourismInterest">
+
+            <option>Heritage & History</option>
+            <option>Nature & Wildlife</option>
+            <option>Adventure</option>
+            <option>Beaches</option>
+            <option>Spiritual Tourism</option>
+            <option>Food & Culture</option>
+
+        </select>
+
+
+        <label>Who do you travel with?</label>
+
+        <select id="travelCompanion">
+
+            <option>Solo</option>
+            <option>Family</option>
+            <option>Friends</option>
+            <option>Couple</option>
+
+        </select>
+
+
+        <button class="primary-btn full-btn">
+            Create My Account
+            <i class="fa-solid fa-check"></i>
+        </button>
+
+    </form>
+
+</div>
+
+</div>
+
+<!-- =========================================================
+     BOOKING MODAL
+========================================================= -->
+
+<div id="bookingModal"
+     class="modal">
+
+<div class="modal-box booking-modal-box">
+
+    <button class="modal-close"
+            onclick="closeModal('bookingModal')">
+        ×
+    </button>
+
+    <div id="bookingModalContent"></div>
+
+</div>
+
+</div>
+
+<!-- =========================================================
+     INFO MODAL
+========================================================= -->
+
+<div id="infoModal"
+     class="modal">
+
+<div class="modal-box">
+
+    <button class="modal-close"
+            onclick="closeModal('infoModal')">
+        ×
+    </button>
+
+    <div id="infoModalContent"></div>
+
+</div>
+
+</div>
+
+<script src="js/main.js"></script>
+
+</body>
+</html>
